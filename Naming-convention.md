@@ -14,4 +14,9 @@ Setter : set
 
 ### xmlファイルのid
 * snakeCase  
-例: title_text_view
+例: title_text_view  
+      
+  
+
+Androidコードディング規約  
+https://qiita.com/Reyurnible/items/2de397b80391189af8e4
