@@ -13,7 +13,7 @@ Booleanを返すもの : is
 Setter : set  
 
 ### xmlファイルのid
-* snakeCase  
+* snake_case  
 例: title_text_view  
       
   
