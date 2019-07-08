@@ -1,4 +1,9 @@
-# DB構成
+## 目次
+1. DB構成
+1. DBの作成方法
+1. クエリの呼び出し方
+
+# 1. DB構成
 ## Table
 - ### Task
 タスクを保存するテーブル(data class)
@@ -75,3 +80,21 @@
 - ### 備考
 - TaskでDeleteを実行すると、関連したTaskTagsのrowも自動的に削除されます。
 - TagでDeleteを実行すると、関連したTaskTagsがある場合はExceptionを返します。
+
+# 2. DBの作成方法
+- Activity内  
+` val db = Room.databaseBuilder(this, AppDatabase::class.java, "database").build() `
+
+- Fragment内  
+` val db = Room.databaseBuilder(view.context, AppDatabase::class.java, "database").build() `
+
+# 3. クエリの呼び出し方
+ -  Activity内  
+ it に結果が渡される。  
+`db.Daoの名前().クエリ関数名().observe(this,Observer{ it-> //ここに処理を書く//　})`  
+例  
+` db.TaskDao().getAll().observe(this,Observer{ it-> //ここに処理を書く// }) `  
+
+ - Fragment内  
+例  
+` db.TaskDao().getAll().observe(viewLifecycleOwner,Observer{ it-> //ここに処理を書く// }) `  
